@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>💝 MYSTERY BOX OF LOVE | I LOVE YOU MAYUUU 💝</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 30% 20%, #0f0c29, #1a1a4a, #0d0d2b);
+            font-family: 'Inter', system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Stars Background */
+        #stars-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Main Card */
+        .main-card {
+            background: rgba(15, 12, 45, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 56px;
+            padding: 28px 24px 40px;
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,215,0,0.3);
+            z-index: 10;
+            border: 1px solid rgba(255,215,0,0.4);
+        }
+
+        .photo-frame {
+            width: 170px;
+            height: 170px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700, #ff6b9d, #ff2e63);
+            padding: 4px;
+            animation: glowPulse 2s infinite alternate;
+            cursor: pointer;
+        }
+
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 0 0 rgba(255,215,0,0.6); }
+            100% { box-shadow: 0 0 0 18px rgba(255,107,157,0); }
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        h1 { font-size: 1.6rem; background: linear-gradient(135deg, #ffd700, #ffb347, #ff6b9d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+        /* Anniversary Countdown */
+        .anniversary-section {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .anniversary-title { font-size: 1rem; color: #ffd700; letter-spacing: 2px; margin-bottom: 15px; }
+        .countdown-timer { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .time-unit { background: rgba(0,0,0,0.7); border-radius: 28px; padding: 12px 18px; min-width: 85px; text-align: center; border: 1px solid rgba(255,215,0,0.4); }
+        .time-number { font-size: 2.2rem; font-weight: 800; color: #ffd700; font-family: monospace; }
+        .time-label { font-size: 0.7rem; color: #ffecb3; margin-top: 5px; }
+        .days-together { margin-top: 15px; padding: 10px; background: rgba(255,215,0,0.15); border-radius: 40px; font-size: 0.9rem; color: #ffecb3; }
+        .days-together span { color: #ffd700; font-weight: 800; font-size: 1.3rem; }
+
+        .enter-btn {
+            background: linear-gradient(135deg, #ff2e63, #ff6b9d);
+            border: none;
+            padding: 15px 32px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 60px;
+            color: white;
+            margin: 15px 0;
+            width: 85%;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(255,46,99,0.4);
+        }
+        .enter-btn:hover { transform: scale(1.02); }
+
+        footer { margin-top: 18px; font-size: 0.7rem; color: rgba(255,236,179,0.7); }
+
+        /* Modal */
+        .premium-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.92);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .premium-modal.active { visibility: visible; opacity: 1; }
+
+        .modal-container {
+            background: rgba(20, 15, 55, 0.96);
+            backdrop-filter: blur(30px);
+            width: 92%;
+            max-width: 600px;
+            max-height: 85vh;
+            border-radius: 56px;
+            padding: 24px;
+            overflow-y: auto;
+            text-align: center;
+            border: 1px solid #ffd700;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+        }
+
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid rgba(255,215,0,0.4); padding-bottom: 12px; margin-bottom: 20px; }
+        .close-modal { background: #ff2e63; border: none; width: 40px; height: 40px; border-radius: 40px; color: white; font-size: 1.4rem; cursor: pointer; }
+
+        .tabs { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 20px 0; }
+        .tab { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.5); padding: 8px 20px; border-radius: 40px; color: #ffecb3; font-weight: 600; cursor: pointer; }
+        .tab.active { background: linear-gradient(135deg, #ff2e63, #ff6b9d); border-color: #ffd700; color: white; }
+
+        .panel { display: none; animation: fadePanel 0.3s; }
+        .panel.active-panel { display: block; }
+        @keyframes fadePanel { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Arrow Arena */
+        .arrow-arena { background: rgba(0,0,0,0.5); border-radius: 48px; padding: 30px 20px; min-height: 420px; border: 1px solid rgba(255,215,0,0.3); }
+        .cupid-bow { font-size: 5.5rem; filter: drop-shadow(0 0 20px #ffd700); animation: cupidFloat 2s infinite alternate; cursor: pointer; }
+        @keyframes cupidFloat { 0% { transform: translateY(0px) rotate(-5deg); } 100% { transform: translateY(-12px) rotate(5deg); } }
+        .shoot-btn { background: linear-gradient(135deg, #ffd700, #ff6b9d); border: none; padding: 14px 28px; border-radius: 60px; font-weight: 800; font-size: 1.1rem; cursor: pointer; margin: 20px 0; }
+        .status { background: rgba(0,0,0,0.5); border-radius: 40px; padding: 12px; font-size: 0.85rem; }
+
+        /* Flying Arrow */
+        .flying-arrow { position: fixed; pointer-events: none; z-index: 3000; filter: drop-shadow(0 0 15px #ffd700); font-family: 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif; }
+        .love-text-fall { position: fixed; font-size: 2.5rem; font-weight: 900; pointer-events: none; z-index: 3001; white-space: nowrap; background: linear-gradient(135deg, #ffd700, #ff2e63); -webkit-background-clip: text; background-clip: text; color: transparent; animation: fallLove 1.8s forwards; }
+        @keyframes fallLove { 0% { transform: scale(0.3) translateY(-60px); opacity: 0; filter: blur(5px); } 25% { transform: scale(1.2) translateY(0); opacity: 1; filter: blur(0); } 70% { transform: scale(2) translateY(80px); opacity: 1; } 100% { transform: scale(2.5) translateY(180px); opacity: 0; filter: blur(4px); } }
+        .particle { position: fixed; pointer-events: none; z-index: 3002; animation: popParticle 0.7s forwards; }
+        @keyframes popParticle { 0% { transform: scale(0.2); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
+
+        /* ===== MYSTERY BOX PREMIUM STYLES ===== */
+        .mystery-box-area {
+            background: rgba(0,0,0,0.4);
+            border-radius: 48px;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .mystery-box {
+            font-size: 7rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            filter: drop-shadow(0 0 20px #ffd700);
+            animation: boxGlow 1.5s infinite alternate;
+        }
+
+        @keyframes boxGlow {
+            0% { filter: drop-shadow(0 0 10px #ffd700); transform: scale(1); }
+            100% { filter: drop-shadow(0 0 30px #ff6b9d); transform: scale(1.05); }
+        }
+
+        .mystery-box:active { transform: scale(0.95); }
+
+        .surprise-reveal {
+            margin-top: 25px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,107,157,0.2));
+            border-radius: 48px;
+            border: 2px solid rgba(255,215,0,0.6);
+            animation: revealPop 0.5s ease-out;
+        }
+
+        @keyframes revealPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .surprise-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffd700, #ff6b9d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .surprise-message {
+            font-size: 1.2rem;
+            color: #ffe6f0;
+            line-height: 1.6;
+            padding: 15px;
+        }
+
+        .surprise-hearts {
+            font-size: 2rem;
+            letter-spacing: 10px;
+            margin-top: 15px;
+        }
+
+        .love-letter-box { background: rgba(255,220,240,0.15); border-radius: 40px; padding: 24px; text-align: left; color: #ffe6f0; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+
+<div class="main-card">
+    <div class="photo-frame" id="photoFrame">
+        <img id="mainPhoto" alt="Our love">
+    </div>
+    <h1>🏹 2024.11.20 • OUR LOVE STORY 🏹</h1>
+    
+    <div class="anniversary-section">
+        <div class="anniversary-title">💍 අපේ දෙවන ආදර සැමරුවමට තව💍</div>
+        <div class="countdown-timer" id="countdownTimer">
+            <div class="time-unit"><div class="time-number" id="days">0</div><div class="time-label">දවස්</div></div>
+            <div class="time-unit"><div class="time-number" id="hours">0</div><div class="time-label">පැය</div></div>
+            <div class="time-unit"><div class="time-number" id="minutes">0</div><div class="time-label">විනාඩි</div></div>
+            <div class="time-unit"><div class="time-number" id="seconds">0</div><div class="time-label">තත්පර</div></div>
+        </div>
+        <div class="days-together">💑 අදට අපි එකතුවෙලා <span id="daysTogether">0</span> දවසක් 💑</div>
+    </div>
+
+    <button class="enter-btn" id="openModalBtn">🏹 ENTER THE BOW REALM 🏹</button>
+    <footer>🌹 ජීවිත කාලෙටම පනටත් වඩා ආදරෙයි | I LOVE YOU MAYUUU 🌹</footer>
+</div>
+
+<!-- MODAL -->
+<div class="premium-modal" id="premiumModal">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h2 style="color:#ffd700;">🏹 CUPID'S BOW & ARROW 🏹</h2>
+            <button class="close-modal" id="closeModalBtn">✖</button>
+        </div>
+        <div class="tabs">
+            <div class="tab active" data-panel="arrow">🏹 CUPID ARROW</div>
+            <div class="tab" data-panel="letter">💌 LOVE LETTER</div>
+            <div class="tab" data-panel="surprise">🎁 MYSTERY BOX</div>
+        </div>
+
+        <!-- Arrow Panel -->
+        <div id="arrowPanel" class="panel active-panel">
+            <div class="arrow-arena">
+                <div class="cupid-bow" id="cupidBow">🏹👼💘</div>
+                <div style="font-size:0.85rem;">✧ Cupid's Golden Bow ✧</div>
+                <button class="shoot-btn" id="shootArrowBtn">🏹 SHOOT THE ARROW (SLOW MOTION) 🏹</button>
+                <div class="status" id="arrowStatusMsg">🌟 Click the button — Watch the 🏹 arrow fly from far and hit with "I LOVE YOU MAYUUU"</div>
+            </div>
+        </div>
+
+        <!-- Letter Panel -->
+        <div id="letterPanel" class="panel">
+            <div class="love-letter-box">
+                💌 මගේ ආදරනීය බිරිද වෙත.... 💌<br><br>
+                2024 නොවැම්බර් 20 ඉඳන් මගේ හිතේ අයිතිකාරිය ඔයයි 😘🥺. 
+                මගේ සූටි මැනිකව මම ආදලෙන් බලාගන්නවා හැමදාම. 
+                මේ හිටියා වගේ කොච්චල රන්ඩු වෙවී හලි මගේ ලගින්ම ඉන්නන්මගෙ සෝසේ. මොනා උනත් තාත්ති ආදලෙයිනෙ මගේ සූටියට 🥺😘
+                මම හදවතින්ම බලාගෙන ඉන්නවා මගේම වෙනකන් ❤️
+                <br><br>
+                🌹 සදහටම ඔයාගේ, <br>
+                <strong>❤️ I LOVE YOU MAYUUU ❤️</strong>
+            </div>
+        </div>
+
+        <!-- Mystery Box Panel - BEAUTIFUL VERSION -->
+        <div id="surprisePanel" class="panel">
+            <div class="mystery-box-area">
+                <div class="mystery-box" id="mysteryBoxBtn">🎁💝🎀</div>
+                <p style="color:#ffecb3; margin: 15px 0; font-size:0.9rem;">✨ Click the mystery box to reveal a loving surprise ✨</p>
+                <div id="surpriseReveal" class="surprise-reveal" style="display: none;">
+                    <div class="surprise-title" id="surpriseTitle">💖</div>
+                    <div class="surprise-message" id="surpriseMessage"></div>
+                    <div class="surprise-hearts" id="surpriseHearts">❤️❤️❤️</div>
+                </div>
+            </div>
+        </div>
+        <footer style="margin-top:20px;">💖 හැමදාමත් ආදරෙයි | I LOVE YOU FOREVER 💖</footer>
+    </div>
+</div>
+
+<script>
+    // ===================== ANNIVERSARY COUNTDOWN (2026.11.20) =====================
+    const startLoveDate = new Date(2024, 10, 20);
+    const anniversaryTarget = new Date(2026, 10, 20);
+
+    function updateAllCounters() {
+        const now = new Date();
+        const loveDiffMs = now - startLoveDate;
+        const daysTogether = Math.floor(loveDiffMs / (1000 * 60 * 60 * 24));
+        document.getElementById('daysTogether').innerText = daysTogether >= 0 ? daysTogether : 0;
+        
+        const diffMs = anniversaryTarget - now;
+        if(diffMs > 0) {
+            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diffMs % (86400000)) / (3600000));
+            const minutes = Math.floor((diffMs % 3600000) / 60000);
+            const seconds = Math.floor((diffMs % 60000) / 1000);
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours;
+            document.getElementById('minutes').innerText = minutes;
+            document.getElementById('seconds').innerText = seconds;
+        }
+    }
+    updateAllCounters();
+    setInterval(updateAllCounters, 1000);
+
+    // ===================== PHOTO HANDLER =====================
+    const mainPhoto = document.getElementById('mainPhoto');
+    function imgbbToDirect(url) {
+        const match = url.match(/ibb\.co\/([A-Za-z0-9]+)/);
+        if(match && match[1]) return `https://i.ibb.co/${match[1]}/image.jpg`;
+        return null;
+    }
+    const userLink = "https://ibb.co/GQyYCx1N";
+    const directImg = imgbbToDirect(userLink);
+    if(directImg) { mainPhoto.src = directImg; mainPhoto.onerror = () => defaultPhoto(); } 
+    else defaultPhoto();
+    function defaultPhoto() { mainPhoto.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23ffb7c5'/%3E%3Ctext x='50' y='67' text-anchor='middle' fill='%23c2185b' font-size='44'%3E🏹%3C/text%3E%3C/svg%3E"; }
+    mainPhoto.addEventListener('dblclick', () => { let url = prompt("📸 Paste DIRECT image URL:"); if(url && url.startsWith('http')) mainPhoto.src = url; });
+
+    // ===================== STARS BACKGROUND =====================
+    const starCanvas = document.getElementById('stars-canvas');
+    const sCtx = starCanvas.getContext('2d');
+    let sw, sh, stars = [];
+    function resizeStars() { sw = window.innerWidth; sh = window.innerHeight; starCanvas.width = sw; starCanvas.height = sh; }
+    window.addEventListener('resize', resizeStars);
+    resizeStars();
+    class StarBg { constructor() { this.x = Math.random() * sw; this.y = Math.random() * sh; this.r = Math.random() * 2 + 1; this.a = Math.random() * 0.6 + 0.2; this.speed = Math.random() * 0.3 + 0.1; } update() { this.y -= this.speed; if(this.y < -10) { this.y = sh+10; this.x = Math.random() * sw; } } draw() { sCtx.beginPath(); sCtx.arc(this.x, this.y, this.r, 0, Math.PI*2); sCtx.fillStyle = `rgba(255,215,0,${this.a})`; sCtx.fill(); } }
+    for(let i=0;i<150;i++) stars.push(new StarBg());
+    function animateStarsBg() { sCtx.clearRect(0,0,sw,sh); for(let s of stars) { s.update(); s.draw(); } requestAnimationFrame(animateStarsBg); }
+    animateStarsBg();
+
+    // Particle burst
+    function particleBurst(x,y, count=25) {
+        for(let i=0;i<count;i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.innerText = ['❤️','💖','💗','💘','💝','✨','⭐','💕','❤️‍🔥','🏹','🎁','💝'][Math.floor(Math.random()*12)];
+            p.style.left = x + (Math.random()-0.5)*130 + 'px';
+            p.style.top = y + (Math.random()-0.5)*100 + 'px';
+            p.style.fontSize = (Math.random()*22+18)+'px';
+            document.body.appendChild(p);
+            setTimeout(()=>p.remove(),700);
+        }
+    }
+
+    // ===================== ARROW EFFECT =====================
+    function shootPerfectArrow() {
+        const statusDiv = document.getElementById('arrowStatusMsg');
+        statusDiv.innerHTML = '🏹✨ The golden arrow emerges from far... flying in slow motion... ✨🏹';
+        const cupidDiv = document.getElementById('cupidBow');
+        const cupidRect = cupidDiv.getBoundingClientRect();
+        const targetX = cupidRect.left + cupidRect.width/2;
+        const targetY = cupidRect.top + cupidRect.height/2 - 10;
+        const startX = -100;
+        const startY = targetY - 50;
+        const arrowDiv = document.createElement('div');
+        arrowDiv.className = 'flying-arrow';
+        arrowDiv.innerHTML = '🏹';
+        arrowDiv.style.fontSize = '40px';
+        arrowDiv.style.left = startX + 'px';
+        arrowDiv.style.top = startY + 'px';
+        arrowDiv.style.transform = 'rotate(45deg)';
+        document.body.appendChild(arrowDiv);
+        const startTime = performance.now();
+        const duration = 2600;
+        function animateArrow(now) {
+            const elapsed = now - startTime;
+            let t = Math.min(1, elapsed / duration);
+            const ease = 1 - Math.pow(1-t, 1.4);
+            const curX = startX + (targetX - startX) * ease;
+            const curY = startY + (targetY - startY) * ease;
+            const fontSize = 30 + ease * 70;
+            arrowDiv.style.left = curX + 'px';
+            arrowDiv.style.top = curY + 'px';
+            arrowDiv.style.fontSize = fontSize + 'px';
+            arrowDiv.style.transform = `rotate(${45 + ease*15}deg) scale(${0.5 + ease*1.5})`;
+            arrowDiv.style.filter = `drop-shadow(0 0 ${8 + ease*15}px #FFD700)`;
+            if(t < 1) requestAnimationFrame(animateArrow);
+            else {
+                arrowDiv.remove();
+                particleBurst(targetX, targetY, 45);
+                const loveMsg = document.createElement('div');
+                loveMsg.className = 'love-text-fall';
+                loveMsg.innerText = '💘 I LOVE YOU MAYUUU 💘';
+                loveMsg.style.left = targetX - 160 + 'px';
+                loveMsg.style.top = targetY - 40 + 'px';
+                document.body.appendChild(loveMsg);
+                statusDiv.innerHTML = '💘💘 THE 🏹 ARROW PIERCED THE HEART! "I LOVE YOU MAYUUU" 💘💘';
+                setTimeout(() => { loveMsg.remove(); statusDiv.innerHTML = '🏹 Arrow is ready again! Click to feel the magic once more 🏹'; }, 2200);
+            }
+        }
+        requestAnimationFrame(animateArrow);
+    }
+
+    // ===================== MYSTERY BOX - BEAUTIFUL SURPRISES =====================
+    const mysteryBox = document.getElementById('mysteryBoxBtn');
+    const surpriseReveal = document.getElementById('surpriseReveal');
+    const surpriseTitle = document.getElementById('surpriseTitle');
+    const surpriseMessage = document.getElementById('surpriseMessage');
+    const surpriseHearts = document.getElementById('surpriseHearts');
+
+    const surpriseList = [
+        { title: "💖 හදවතින්ම ආදරෙයි 💖", message: "ඔයා මගේ ජීවිතේට ආපු හොඳම දේ. හැමදාමත් ඔයාට ආදරෙයි!", hearts: "❤️❤️❤️❤️❤️" },
+        { title: "🏹 කුපිඩ්ගේ ඊතලය 🏹", message: "කුපිඩ් අපි දෙන්නට ආදරෙයි කියලා ඊතලයක් විදිලා. ඒක මගේ හදවතට තදින්ම වැදුණා!", hearts: "🏹❤️🏹❤️🏹" },
+        { title: "💍 පොරොන්දුවක් 💍", message: "2026 නොවැම්බර් 20 වෙනකම් මම ආසයෙන් බලාගෙන ඉන්නම්. අපේ දෙවැනි සමරුව එකට සමරමු!", hearts: "💍💖💍💖💍" },
+        { title: "🌹 රෝස මලක සුවඳ 🌹", message: "ඔයාගේ ආදරේ මට හැමදාමත් සුවඳ විහිදුවන රෝස මලක් වගේ. මම ඔයාට සදහටම ආදරෙයි!", hearts: "🌹❤️🌹❤️🌹" },
+        { title: "✨ මැජික් සිහිනයක් ✨", message: "ඔයා මගේ සිහිනයේ ඇත්ත කෙනා. හැම රෑකම ඔයාව හීනෙන් දකිනවා!", hearts: "✨💫✨💫✨" },
+        { title: "💘 I LOVE YOU MAYUUU 💘", message: "මේ වචන දෙකෙන් කියන්න පුළුවන් මගේ හිතේ තියෙන හැම දෙයක්ම. ආදරෙයි, සදහටම!", hearts: "💘💖💘💖💘" },
+        { title: "🎁 ලොකුම Surprise එක 🎁", message: " ජීවිත කාලෙම අඅදලෙන් බලාගන්නවා 🥺", hearts: "🎁❤️🎁❤️🎁" },
+        { title: "💕 අපේ ආදර කතාව 💕", message: "2024 නොවැම්බර් 20 ඉඳන් මේ දක්වා... හැම මොහොතක්ම මතකයි. තවත් බොහෝ අවුරුදු එකට ගෙවන්න ලැබෙන්න දෙන්න කියලා දෙවියන්ගෙන් ඉල්ලනවා!", hearts: "💕📖💕📖💕" }
+    ];
+
+    let surpriseIndex = 0;
+    
+    mysteryBox.addEventListener('click', () => {
+        // Get random surprise
+        const randomIndex = Math.floor(Math.random() * surpriseList.length);
+        const surprise = surpriseList[randomIndex];
+        
+        // Update content
+        surpriseTitle.innerHTML = surprise.title;
+        surpriseMessage.innerHTML = surprise.message;
+        surpriseHearts.innerHTML = surprise.hearts;
+        
+        // Show with animation
+        surpriseReveal.style.display = "block";
+        
+        // Add extra magic: particle burst
+        const boxRect = mysteryBox.getBoundingClientRect();
+        particleBurst(boxRect.left + boxRect.width/2, boxRect.top + boxRect.height/2, 35);
+        
+        // Also add falling hearts effect
+        for(let i=0;i<30;i++) {
+            setTimeout(() => {
+                const heart = document.createElement('div');
+                heart.innerText = ['❤️','💖','💗','💘','💝','✨'][Math.floor(Math.random()*6)];
+                heart.style.position = 'fixed';
+                heart.style.left = (boxRect.left + Math.random() * boxRect.width) + 'px';
+                heart.style.top = (boxRect.top + Math.random() * boxRect.height) + 'px';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '3000';
+                heart.style.opacity = '0.9';
+                heart.style.animation = 'popParticle 0.8s forwards';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 800);
+            }, i * 30);
+        }
+        
+        surpriseIndex++;
+    });
+
+    // ===================== MODAL & TABS =====================
+    const modal = document.getElementById('premiumModal');
+    const openBtn = document.getElementById('openModalBtn');
+    const closeModal = document.getElementById('closeModalBtn');
+    openBtn.addEventListener('click', () => modal.classList.add('active'));
+    closeModal.addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', (e) => { if(e.target === modal) modal.classList.remove('active'); });
+    
+    const tabs = document.querySelectorAll('.tab');
+    const panelsMap = {
+        arrow: document.getElementById('arrowPanel'),
+        letter: document.getElementById('letterPanel'),
+        surprise: document.getElementById('surprisePanel')
+    };
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const pId = tab.getAttribute('data-panel');
+            tabs.forEach(t => t.classList.remove('active'));
+            Object.values(panelsMap).forEach(p => p.classList.remove('active-panel'));
+            tab.classList.add('active');
+            panelsMap[pId].classList.add('active-panel');
+        });
+    });
+    
+    const arrowShootBtn = document.getElementById('shootArrowBtn');
+    arrowShootBtn.addEventListener('click', shootPerfectArrow);
+    document.getElementById('cupidBow').addEventListener('click', shootPerfectArrow);
+    
+    // Photo frame click burst
+    document.getElementById('photoFrame').addEventListener('click', (e) => {
+        const rect = document.getElementById('photoFrame').getBoundingClientRect();
+        particleBurst(rect.left+rect.width/2, rect.top+rect.height/2, 15);
+    });
+    
+    window.addEventListener('load', () => {
+        for(let i=0;i<20;i++) setTimeout(() => {
+            const x = Math.random()*window.innerWidth, y = Math.random()*window.innerHeight;
+            particleBurst(x,y,3);
+        }, i*70);
+    });
+</script>
+</body>
+  </html>
